@@ -39,12 +39,12 @@ src/
     settings.json        Email, phone, social links, Calendly, home intro, About story
     testimonials.json    Testimonials slider on the home page
     faq.json             Home page FAQ
-    videos.json          YouTube videos (Portfolio and home "Featured films")
+    videos-*.json        YouTube videos per Portfolio section (weddings, events, drone)
     pricing.json         Packages, events note, "Good to know", booking form choices
   data/
     home.ts              Home page copy: stats, what we film, steps (FAQ and reviews come from cms/)
     pricing.ts           Turns cms/pricing.json into plan cards and anchors
-    videos.ts            Turns cms/videos.json into video IDs; portfolio categories
+    videos.ts            Turns cms/videos-*.json into video IDs; portfolio categories
     media.ts             Photo paths and alt text
   layouts/
     BaseLayout.astro     HTML shell, fonts, nav and footer
@@ -88,6 +88,10 @@ Testimonials, FAQ, videos, pricing, contact details, social links, the home intr
 - You can also edit the JSON files by hand. Keep the same shape, because `npm run build` fails on a bad file.
 - To make a new field editable, add it to `keystatic.config.ts`, add the value to the matching JSON file, and read it in the page.
 - Only `/keystatic` and `/api/keystatic` run as a Netlify Function (the `@astrojs/netlify` adapter). Every public page is still prerendered static HTML with no React.
+
+## Analytics
+
+[Umami](https://umami.is) (cookieless, so no cookie banner is needed). The Website ID and domain are in `SITE.analytics` in `src/consts.ts`; the script is added in `BaseLayout.astro` on production builds only, and only counts visits on the live domain. Booking requests show up as views of `/thanks/`. To switch providers, change that script and the Umami origins in `src/security.mjs`.
 
 ## SEO
 

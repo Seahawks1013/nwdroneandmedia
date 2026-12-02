@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import { CSP_META } from '../security.mjs';
+import { SITE } from '../consts';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -37,6 +38,19 @@ const { title, description, image, noindex } = Astro.props;
     />
 
     <SEO title={title} description={description} image={image} noindex={noindex} />
+
+    {/* Umami analytics: cookieless, production builds only, set up in src/consts.ts. */}
+    {
+      import.meta.env.PROD && SITE.analytics.umamiWebsiteId && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id={SITE.analytics.umamiWebsiteId}
+          data-domains={SITE.analytics.domain}
+        />
+      )
+    }
   </head>
   <body>
     <a

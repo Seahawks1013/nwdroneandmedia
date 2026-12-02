@@ -11,14 +11,14 @@
 /** @type {Record<string, string[]>} */
 export const CSP_DIRECTIVES = {
   'default-src': ["'self'"],
-  'script-src': ["'self'"],
+  'script-src': ["'self'", 'https://cloud.umami.is'], // Umami analytics script
   // 'unsafe-inline' is for style="" attributes (image focal points, card notches);
   // no inline <script> is allowed.
   'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
   'font-src': ["'self'", 'https://fonts.gstatic.com'],
   'img-src': ["'self'", 'data:', 'https://i.ytimg.com'],
   'frame-src': ['https://www.youtube-nocookie.com', 'https://www.google.com', 'https://calendly.com'],
-  'connect-src': ["'self'"],
+  'connect-src': ["'self'", 'https://gateway.umami.is'], // Umami sends page views here
   'form-action': ["'self'"], // Netlify Forms posts to this site
   'base-uri': ["'self'"],
   'object-src': ["'none'"],

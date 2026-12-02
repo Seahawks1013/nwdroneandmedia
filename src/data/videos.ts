@@ -1,8 +1,10 @@
-// YouTube videos shown on the site. Edited in the CMS (/keystatic → Videos), which
-// saves them to src/cms/videos.json. Paste any YouTube link (or just the video ID).
-// On the Portfolio page, a category with 2+ horizontal videos becomes a slider
-// with left/right arrows, in the order listed.
-import videos from '../cms/videos.json';
+// YouTube videos shown on the site. Edited in the CMS (/keystatic → Portfolio videos),
+// one page per section, saved to src/cms/videos-<section>.json. Any YouTube link (or a
+// bare video ID) works. On the Portfolio page, a section with 2+ horizontal videos
+// becomes a slider with left/right arrows, in the order listed.
+import weddings from '../cms/videos-weddings.json';
+import events from '../cms/videos-events.json';
+import drone from '../cms/videos-drone.json';
 
 export type Category = 'weddings' | 'events' | 'drone';
 
@@ -35,13 +37,22 @@ export function youtubeId(input: string): string {
   return m ? m[1] : s;
 }
 
-export const VIDEOS: Video[] = videos.videos
-  .filter((v) => v.youtube.trim())
-  .map((v) => ({
-    id: youtubeId(v.youtube),
-    title: v.title,
-    subtitle: v.subtitle,
-    category: v.category as Category,
-    vertical: v.vertical,
-    featured: v.featured,
-  }));
+type CmsVideo = (typeof weddings.videos)[number];
+
+const fromCms = (category: Category, list: CmsVideo[]): Video[] =>
+  list
+    .filter((v) => v.youtube.trim())
+    .map((v) => ({
+      id: youtubeId(v.youtube),
+      title: v.title,
+      subtitle: v.subtitle,
+      category,
+      vertical: v.vertical,
+      featured: v.featured,
+    }));
+
+export const VIDEOS: Video[] = [
+  ...fromCms('weddings', weddings.videos),
+  ...fromCms('events', events.videos),
+  ...fromCms('drone', drone.videos),
+];

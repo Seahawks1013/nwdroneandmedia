@@ -25,7 +25,7 @@ Tip: make all your changes, then save once. Each save rebuilds the site.
 | **Testimonials** | The reviews slider on the home page. **Add** for a new one, drag ⠿ to reorder, 🗑 to remove. |
 | **FAQ** | The questions and answers on the home page. |
 | **Pricing** | Wedding and event packages (name, price, what's included, add-ons), the note under event packages, the "Good to know" list, and the choices in the booking form. |
-| **Videos** | Every video on the Portfolio page. Paste the YouTube link (Share → Copy link). Tick **Vertical** for Shorts/Reels and **Feature on the home page** to show it there too. |
+| **Portfolio videos** | One page each for **Weddings**, **Events & local business** and **Drone footage**, matching the Portfolio page. Paste the YouTube link (Share → Copy link). Tick **Vertical** for Shorts/Reels and **Feature on the home page** to show it there too. |
 | **Contact, links & wording** | Email, phone, Instagram, YouTube, Calendly link, the intro at the top of the home page, and your story on the About page. |
 
 ## Good to know

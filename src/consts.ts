@@ -29,6 +29,13 @@ export const SITE = {
     youtube: settings.youtube,
     instagram: settings.instagram,
   },
+  // Umami analytics (cloud.umami.is): the site's Website ID. Empty = no tracking.
+  // Only counts visits on the live domain, so local dev and Netlify previews aren't recorded.
+  // Booking requests show up as views of the /thanks/ page.
+  analytics: {
+    umamiWebsiteId: '1fb75f4e-3085-4c29-b4ad-80d78a7adc64',
+    domain: 'nwdroneandmedia.com',
+  },
 };
 
 // Pill links in the top nav (left group shows on large screens only, as in the original).

@@ -38,6 +38,43 @@ const plan = fields.object(
   { label: 'Package' },
 );
 
+// One editor page per Portfolio section; each saves to src/cms/videos-<section>.json.
+const videoSection = (label: string, file: string) =>
+  singleton({
+    label,
+    path: `src/cms/videos-${file}`,
+    format: json,
+    schema: {
+      videos: fields.array(
+        fields.object({
+          youtube: fields.text({
+            label: 'YouTube link',
+            description: 'Paste the link from YouTube (Share → Copy link). Regular videos and Shorts both work.',
+            validation: { length: { min: 1 } },
+          }),
+          title: fields.text({ label: 'Title', validation: { length: { min: 1 } } }),
+          subtitle: fields.text({ label: 'Subtitle (optional)', description: 'e.g. "Wedding trailer".' }),
+          vertical: fields.checkbox({
+            label: 'Vertical video (Shorts / Reels)',
+            description: 'Shown as a tall phone-shaped video beside the others.',
+            defaultValue: false,
+          }),
+          featured: fields.checkbox({
+            label: 'Feature on the home page',
+            description: 'Adds it to "Featured films" on the home page.',
+            defaultValue: false,
+          }),
+        }),
+        {
+          label: `${label} videos`,
+          description: `The "${label}" section of the Portfolio page, in this order. Drag to reorder. 2+ regular videos become a slider with arrows.`,
+          itemLabel: (props) =>
+            `${props.fields.title.value || 'New video'}${props.fields.vertical.value ? ' · Vertical' : ''}`,
+        },
+      ),
+    },
+  });
+
 export default config({
   storage: import.meta.env.DEV ? { kind: 'local' } : { kind: 'cloud' },
   cloud: { project: CLOUD_PROJECT },
@@ -47,7 +84,7 @@ export default config({
     navigation: {
       'Home page': ['testimonials', 'faq'],
       'Pricing page': ['pricing'],
-      'Portfolio': ['videos'],
+      'Portfolio videos': ['videosWeddings', 'videosEvents', 'videosDrone'],
       'Site-wide': ['settings'],
     },
   },
@@ -92,48 +129,9 @@ export default config({
       },
     }),
 
-    videos: singleton({
-      label: 'Videos',
-      path: 'src/cms/videos',
-      format: json,
-      schema: {
-        videos: fields.array(
-          fields.object({
-            youtube: fields.text({
-              label: 'YouTube link',
-              description: 'Paste the link from YouTube (Share → Copy link). Regular videos and Shorts both work.',
-              validation: { length: { min: 1 } },
-            }),
-            title: fields.text({ label: 'Title', validation: { length: { min: 1 } } }),
-            subtitle: fields.text({ label: 'Subtitle (optional)', description: 'e.g. "Wedding trailer".' }),
-            category: fields.select({
-              label: 'Portfolio section',
-              options: [
-                { label: 'Weddings', value: 'weddings' },
-                { label: 'Events & local business', value: 'events' },
-                { label: 'Drone footage', value: 'drone' },
-              ],
-              defaultValue: 'weddings',
-            }),
-            vertical: fields.checkbox({
-              label: 'Vertical video (Shorts / Reels)',
-              description: 'Shown as a tall phone-shaped video beside the others.',
-              defaultValue: false,
-            }),
-            featured: fields.checkbox({
-              label: 'Feature on the home page',
-              description: 'Adds it to "Featured films" on the home page.',
-              defaultValue: false,
-            }),
-          }),
-          {
-            label: 'Videos',
-            description: 'Order here is the order on the Portfolio page. Drag to reorder.',
-            itemLabel: (props) => props.fields.title.value || 'New video',
-          },
-        ),
-      },
-    }),
+    videosWeddings: videoSection('Weddings', 'weddings'),
+    videosEvents: videoSection('Events & local business', 'events'),
+    videosDrone: videoSection('Drone footage', 'drone'),
 
     pricing: singleton({
       label: 'Pricing',

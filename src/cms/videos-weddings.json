@@ -1,0 +1,18 @@
+{
+  "videos": [
+    {
+      "youtube": "https://www.youtube.com/watch?v=8jsxHXfgNUU",
+      "title": "Jake & Kenna's Wedding",
+      "subtitle": "Wedding trailer",
+      "vertical": false,
+      "featured": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=b5m7l4K21Jw",
+      "title": "Jonathan & Hillary's Wedding",
+      "subtitle": "Wedding film",
+      "vertical": false,
+      "featured": false
+    }
+  ]
+}
