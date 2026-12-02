@@ -8,7 +8,11 @@
 import { readdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { relative, sep } from 'node:path';
-import { SECURITY_HEADERS } from '../src/security.mjs';
+
+// Read src/security.mjs fresh at the end of every build. A static import can be served
+// from a cached copy of this file on Netlify, which once shipped an outdated CSP header.
+const loadSecurityHeaders = async () =>
+  (await import(`${new URL('../src/security.mjs', import.meta.url).href}?t=${Date.now()}`)).SECURITY_HEADERS;
 
 /** All .html files under a directory, as paths relative to it. */
 async function htmlFiles(root) {
@@ -27,8 +31,10 @@ export default function securityHeaders() {
         base = config.base.endsWith('/') ? config.base : `${config.base}/`;
       },
       'astro:build:done': async ({ dir, logger }) => {
-        const { 'Content-Security-Policy': csp, 'Cross-Origin-Opener-Policy': coop, ...others } = SECURITY_HEADERS;
-        const lines = ['/*', ...Object.entries(others).map(([k, v]) => `  ${k}: ${v}`), ''];
+        const { 'Content-Security-Policy': csp, 'Cross-Origin-Opener-Policy': coop, ...others } = await loadSecurityHeaders();
+        // X-Site-Build: when this file was written, to check the live headers come from the latest deploy.
+        const stamp = `  X-Site-Build: ${new Date().toISOString()}`;
+        const lines = ['/*', ...Object.entries(others).map(([k, v]) => `  ${k}: ${v}`), stamp, ''];
 
         // Page-only headers on every page: "about/index.html" -> /about/ and /about; "404.html" -> /404.html.
         const pages = await htmlFiles(fileURLToPath(dir));
