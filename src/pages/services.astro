@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import PricingCard from '../components/PricingCard.astro';
-import { WEDDING_PLANS, EVENT_PLANS } from '../data/pricing';
+import { WEDDING_PLANS, EVENT_PLANS, EVENTS_NOTE, GOOD_TO_KNOW } from '../data/pricing';
 import { STEPS } from '../data/home';
 import { PHOTOS } from '../data/media';
 
@@ -74,10 +74,14 @@ const { gear } = PHOTOS;
         <div class="mt-12 grid gap-5 md:grid-cols-3">
           {EVENT_PLANS.map((plan) => <PricingCard plan={plan} />)}
         </div>
-        <p class="mt-6 text-[0.8125rem] font-medium leading-relaxed text-inkk/70">
-          Please note: special event packages do not cover weddings. For weddings, see the{' '}
-          <a href="#weddings" class="underline decoration-inkk/30 underline-offset-2 hover:text-inkk hover:decoration-inkk">wedding packages</a>.
-        </p>
+        {
+          EVENTS_NOTE && (
+            <p class="mt-6 text-[0.8125rem] font-medium leading-relaxed text-inkk/70">
+              {EVENTS_NOTE} For weddings, see the{' '}
+              <a href="#weddings" class="underline decoration-inkk/30 underline-offset-2 hover:text-inkk hover:decoration-inkk">wedding packages</a>.
+            </p>
+          )
+        }
       </div>
     </div>
   </section>
@@ -92,13 +96,7 @@ const { gear } = PHOTOS;
         <h2 class="font-display text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-tight">Good to know</h2>
         <ul class="mt-6 text-[0.875rem]">
           {
-            [
-              'Field-work minimums cover time on location; edited videos are priced separately as listed.',
-              'Drone flights depend on airspace, weather and venue rules. We check your location before you book.',
-              'Additional content beyond what a package lists is priced accordingly — just ask.',
-              'To hold your date, send a request with your date and location. We confirm availability, send a quote, and walk you through the agreement and payment schedule.',
-              'Based in Woodland, WA. Portland, Vancouver and the surrounding areas are our home turf.',
-            ].map((n) => (
+            GOOD_TO_KNOW.map((n) => (
               <li class="flex gap-3 border-t border-inkk/10 py-3 text-inkk/70">
                 <span class="mt-[7px] h-1.5 w-1.5 flex-none rounded-full bg-brass" aria-hidden="true" />
                 {n}

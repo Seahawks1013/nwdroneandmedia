@@ -10,10 +10,22 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/netlify": "^8.2.14",
+    "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.4",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
+    "@netlify/blobs": "^11.1.12",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sharp": "^0.35.5",
     "tailwindcss": "^4.3.3"
+  },
+  "overrides": {
+    "tar": "^8.1.0",
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.10"
   }
 }

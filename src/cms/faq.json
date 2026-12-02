@@ -1,0 +1,20 @@
+{
+  "questions": [
+    {
+      "question": "Can you fly a drone at our venue?",
+      "answer": "Usually. We're FAA Part 107 licensed and insured. Venues near PDX and other airports sit in controlled airspace, so we file for authorization ahead of the date. National parks and some state parks don't allow drones at all — we check your location before you book."
+    },
+    {
+      "question": "What happens if it rains?",
+      "answer": "We'll keep an eye on the forecast and assess the weather before and on the day. Depending on conditions, we may need to wait it out or reschedule — and drone flights only happen when it's dry and calm enough to fly safely."
+    },
+    {
+      "question": "Do you film events and businesses too?",
+      "answer": "Yes. Beyond weddings we film community events, socials and local businesses, with horizontal edits from $100 and vertical social cuts at $50 each."
+    },
+    {
+      "question": "Where do you travel?",
+      "answer": "We're based in Woodland, WA and serve Portland, Vancouver WA and the surrounding areas. Farther than that? Ask — we're happy to travel."
+    }
+  ]
+}

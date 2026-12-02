@@ -1,5 +1,6 @@
-// Pricing, from the owner's pricing sheet. Edit here; the Pricing page,
-// home page and booking form all read from this file.
+// Pricing. Edited in the CMS (/keystatic → Pricing), which saves to src/cms/pricing.json;
+// the Pricing page and booking form read it through this file.
+import pricing from '../cms/pricing.json';
 
 export type Plan = {
   id: string;
@@ -14,95 +15,29 @@ export type Plan = {
   featured?: boolean;
 };
 
-export const WEDDING_PLANS: Plan[] = [
-  {
-    id: 'wedding-ceremony',
-    kicker: 'Custom package',
-    name: 'Ceremony',
-    price: '$300',
-    unit: 'Ceremony coverage',
-    includes: ['One angle of the altar', 'Minimal editing included', 'Additional content priced accordingly'],
-    addOns: ['Drone +$50'],
-  },
-  {
-    id: 'wedding-full-day',
-    kicker: 'Full day package',
-    name: 'Full wedding day',
-    price: '$1,000',
-    unit: 'Field-work minimum · covers the entire day',
-    includes: [
-      'Coverage of the entire day',
-      'Edited film: $150 per 10 minutes',
-      'Each additional minute: $10',
-    ],
-    addOns: ['Drone +$100', 'Rehearsal +$200', 'Interviews +$100'],
-    featured: true,
-  },
-  {
-    id: 'wedding-reception',
-    kicker: 'Custom package',
-    name: 'Reception',
-    price: '$400',
-    unit: 'Reception coverage',
-    includes: [
-      'Bride and groom as the priority, guests as secondary',
-      'Minimal editing included',
-      'Additional content priced accordingly',
-    ],
-    addOns: ['Drone +$50'],
-  },
-];
+type CmsPlan = (typeof pricing.weddingPlans)[number];
 
-export const EVENT_PLANS: Plan[] = [
-  {
-    id: 'event-half-day',
-    kicker: 'Special events',
-    name: 'Half day',
-    price: '$400',
-    unit: 'Field-work minimum · up to 5 hours',
-    includes: [
-      'Up to 5 hours of field work',
-      'Horizontal video from $100 each, depending on style and length of edit',
-      'Vertical video $50 each',
-    ],
-    addOns: ['Drone +$50'],
-  },
-  {
-    id: 'event-full-day',
-    kicker: 'Special events',
-    name: 'Full day',
-    price: '$800',
-    unit: 'Field-work minimum · covers the entire event',
-    includes: [
-      'Coverage of the entire event',
-      'Horizontal video from $100 each, depending on style and length of edit',
-      'Vertical video $50 each',
-    ],
-    addOns: ['Drone +$100'],
-    featured: true,
-  },
-  {
-    id: 'drone-shots',
-    kicker: 'Aerial',
-    name: 'Drone shots',
-    price: '$100',
-    unit: 'Minimum · price varies per hour',
-    includes: [
-      'FAA Part 107 licensed and insured pilot',
-      'Venues, properties, local businesses and events',
-      'Airspace checked before every booking',
-    ],
-  },
-];
+// Page anchor from the package name, e.g. "Drone shots" -> #drone-shots
+// (the home page and footer link to /services/#drone-shots).
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+const toPlan = (prefix: string) => (p: CmsPlan): Plan => ({
+  id: p.name.toLowerCase().startsWith('drone') ? slug(p.name) : `${prefix}-${slug(p.name)}`,
+  name: p.name,
+  kicker: p.label || undefined,
+  price: p.price,
+  unit: p.priceNote,
+  includes: p.includes.filter(Boolean),
+  addOns: p.addOns.filter(Boolean).length ? p.addOns.filter(Boolean) : undefined,
+  featured: p.featured,
+});
+
+export const WEDDING_PLANS: Plan[] = pricing.weddingPlans.map(toPlan('wedding'));
+export const EVENT_PLANS: Plan[] = pricing.eventPlans.map(toPlan('event'));
+
+/** Small note under the Special events packages. */
+export const EVENTS_NOTE = pricing.eventsNote;
+/** "Good to know" list on the Pricing page. */
+export const GOOD_TO_KNOW = pricing.goodToKnow.filter(Boolean);
 // Options for the booking form's "What are you booking?" select.
-export const BOOKING_OPTIONS = [
-  'Not sure yet',
-  'Wedding — full day (from $1,000)',
-  'Wedding — ceremony ($300)',
-  'Wedding — reception ($400)',
-  'Event — half day (from $400)',
-  'Event — full day (from $800)',
-  'Drone shots (from $100)',
-  'Something else',
-];
+export const BOOKING_OPTIONS = pricing.bookingOptions.filter(Boolean);

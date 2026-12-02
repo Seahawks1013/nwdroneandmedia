@@ -1,0 +1,52 @@
+{
+  "videos": [
+    {
+      "youtube": "https://www.youtube.com/watch?v=8jsxHXfgNUU",
+      "title": "Jake & Kenna's Wedding",
+      "subtitle": "Wedding trailer",
+      "category": "weddings",
+      "vertical": false,
+      "featured": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=b5m7l4K21Jw",
+      "title": "Jonathan & Hillary's Wedding",
+      "subtitle": "Wedding film",
+      "category": "weddings",
+      "vertical": false,
+      "featured": false
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=oSLn_6LOOjE",
+      "title": "Port of Woodland",
+      "subtitle": "End of Summer Social",
+      "category": "events",
+      "vertical": false,
+      "featured": true
+    },
+    {
+      "youtube": "https://www.youtube.com/shorts/FCHUmoTD9RE",
+      "title": "Port of Woodland",
+      "subtitle": "End of Summer Social · vertical cut",
+      "category": "events",
+      "vertical": true,
+      "featured": false
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=cHxO-4dL3to",
+      "title": "Beaver Strength - Midnight Lift",
+      "subtitle": "",
+      "category": "events",
+      "vertical": false,
+      "featured": false
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=k3a9QG_sTjc",
+      "title": "North Cedar Car and Air Show",
+      "subtitle": "",
+      "category": "events",
+      "vertical": false,
+      "featured": false
+    }
+  ]
+}

@@ -22,6 +22,7 @@ public/                  Served as-is at the site root
   og-default.jpg         Social share image (1200×630), built by scripts/make-logo-assets.mjs
   images/brand/          Logo files (generated from brand/logo-original.jpg)
 integrations/prefix-base.mjs         Adds a sub-path to root URLs when BASE_PATH is set (optional)
+keystatic.config.ts      CMS editor setup: which fields DJ can edit at /keystatic
 netlify.toml             Build settings for the later move to Netlify
 src/
   components/
@@ -34,10 +35,16 @@ src/
     PricingCard.astro    One pricing plan card
     YouTube.astro        Click-to-play YouTube embed (loads the player only on click)
     SEO.astro            Meta, OpenGraph, Twitter and JSON-LD tags
+  cms/                   Content edited in the CMS (JSON, saved by the editor)
+    settings.json        Email, phone, social links, Calendly, home intro, About story
+    testimonials.json    Testimonials slider on the home page
+    faq.json             Home page FAQ
+    videos.json          YouTube videos (Portfolio and home "Featured films")
+    pricing.json         Packages, events note, "Good to know", booking form choices
   data/
-    home.ts              Home page copy: stats, what we film, steps, FAQ, reviews
-    pricing.ts           All prices (Pricing page, home summary, booking form options)
-    videos.ts            YouTube videos and portfolio categories
+    home.ts              Home page copy: stats, what we film, steps (FAQ and reviews come from cms/)
+    pricing.ts           Turns cms/pricing.json into plan cards and anchors
+    videos.ts            Turns cms/videos.json into video IDs; portfolio categories
     media.ts             Photo paths and alt text
   layouts/
     BaseLayout.astro     HTML shell, fonts, nav and footer
@@ -72,12 +79,15 @@ Files in `public/` are served exactly as they are, with no automatic resizing.
 
 **Social share image.** Replace `public/og-default.jpg` with a 1200×630 photo. A page can use its own image with `<BaseLayout image="/my-image.jpg">`.
 
-## Updating content
+## Updating content (Keystatic CMS)
 
-- **Prices:** edit `src/data/pricing.ts`. The Pricing page, the home page summary cards and the booking form all read from it.
-- **Videos:** add an entry to `src/data/videos.ts` with the YouTube ID (the part after `watch?v=` or `shorts/`), a category (`weddings`, `events` or `drone`), and `vertical: true` for Shorts. Set `featured: true` to also show it on the home page.
-- **Reviews:** add real quotes to `REVIEWS` in `src/data/home.ts`. The "What couples say" section appears once the list has entries.
-- **Phone:** set `phone` in `src/consts.ts`. It's hidden everywhere while empty.
+Testimonials, FAQ, videos, pricing, contact details, social links, the home intro and the About story are edited in [Keystatic](https://keystatic.com) at **/keystatic**. DJ's guide is `docs/EDITING-GUIDE.md`. Layout and design stay in code.
+
+- **On the live site** (`https://nwdroneandmedia.com/keystatic`), Keystatic Cloud handles sign-in, and each Save commits the changed `src/cms/*.json` file to `main`. Netlify then redeploys in about a minute, which uses build credits like any push. The cloud project is set in `CLOUD_PROJECT` in `keystatic.config.ts`.
+- **Locally** (`npm run dev`, then http://localhost:4321/keystatic), Save writes straight to `src/cms/`. Commit and push as usual.
+- You can also edit the JSON files by hand. Keep the same shape, because `npm run build` fails on a bad file.
+- To make a new field editable, add it to `keystatic.config.ts`, add the value to the matching JSON file, and read it in the page.
+- Only `/keystatic` and `/api/keystatic` run as a Netlify Function (the `@astrojs/netlify` adapter). Every public page is still prerendered static HTML with no React.
 
 ## SEO
 
@@ -110,17 +120,17 @@ Each deploy uses Netlify credits, so batch several changes into one push where y
 ## Security
 
 - **No secrets in the code.** The form endpoint is a public URL by design. Never commit API keys; use the host's environment variables if you ever need one.
-- **Content Security Policy:** defined once in `src/security.mjs`. Production builds add it as a `<meta>` tag and write `dist/_headers` for Netlify. Netlify sends real HTTP headers: the CSP plus `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and `Cross-Origin-Opener-Policy`. No inline scripts are allowed, because Astro is set to emit every script as a file. **If you embed a new service** (another video host, analytics, a different form provider), add its origin to the matching directive in `src/security.mjs`, or the browser will block it.
+- **Content Security Policy:** defined once in `src/security.mjs`. Production builds add it as a `<meta>` tag and write `dist/_headers` for Netlify. The CSP and opener policy are attached to each built page by path (not `/*`), so they don't block the CMS editor at `/keystatic`. Netlify sends real HTTP headers: the CSP plus `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and `Cross-Origin-Opener-Policy`. No inline scripts are allowed, because Astro is set to emit every script as a file. **If you embed a new service** (another video host, analytics, a different form provider), add its origin to the matching directive in `src/security.mjs`, or the browser will block it.
 - **Booking form:** submissions go to a hosted provider (`SITE.form` in `src/consts.ts`), which stores and escapes them. The form has a honeypot field for spam, length limits on every field, and `type="email"` validation. It uses Netlify Forms and sends people to the `/thanks/` page.
 - **HTTPS:** Netlify serves the site over HTTPS and redirects HTTP automatically. The HSTS header tells browsers to always use HTTPS.
-- **Dependencies:** `npm audit` reports 0 vulnerabilities. `.github/dependabot.yml` opens weekly pull requests for npm and GitHub Actions updates.
+- **Dependencies:** run `npm audit` after updates. `.github/dependabot.yml` opens weekly pull requests for npm and GitHub Actions updates.
 
 ## Before launch
 
 - [ ] Set up the booking form: paste a Formspree endpoint into `SITE.form.endpoint`, or set `provider: 'netlify'` after moving to Netlify. Send a test request either way.
-- [ ] Add a phone number in `src/consts.ts` (optional) and real reviews in `src/data/home.ts`
-- [ ] Replace DJ's story on the About page with his own words (marked with a comment)
-- [ ] Add drone footage to `src/data/videos.ts` (the Drone section shows "coming soon" until then)
+- [ ] Add a phone number (optional) in the CMS under Contact, links & wording
+- [ ] Replace DJ's story on the About page with his own words (CMS → Contact, links & wording → About page story)
+- [ ] Add drone footage in the CMS under Videos (the Drone section shows "coming soon" until then)
 - [ ] Have the Privacy, Terms and Flight Safety pages reviewed by an attorney, and confirm the certificate and insurance details
 - [ ] Add real stills to the media slots, and update the copy marked `<!-- Replace ... -->` on the About page
 - [ ] Update the gear list on the About page to match the actual fleet

@@ -1,12 +1,16 @@
 // Single source of truth for business details used across the site.
+// Contact details and links are edited in the CMS (/keystatic → Contact & links),
+// which saves them to src/cms/settings.json.
+import settings from './cms/settings.json';
+
 export const SITE = {
   name: 'NW Drone & Media',
   owner: 'DJ Riley',
   title: 'NW Drone & Media — Wedding films, events & drone footage | Woodland, WA',
   description:
     'Wedding films, event videography and FAA Part 107 licensed drone footage by DJ Riley. Founded in Woodland, WA, serving Portland, Vancouver WA and the surrounding areas.',
-  email: 'northwestdroneandmedia@gmail.com',
-  phone: '', // e.g. '(360) 555-1234' — shown wherever a phone appears once filled in
+  email: settings.email,
+  phone: settings.phone, // shown wherever a phone appears once filled in
   city: 'Woodland',
   region: 'WA',
   serviceArea: 'Portland (PDX), Vancouver WA & the surrounding areas',
@@ -20,10 +24,10 @@ export const SITE = {
   },
   // Calendly scheduling link, e.g. 'https://calendly.com/your-name/consultation'.
   // When set, the Contact page shows a "Book a call" section with the calendar.
-  calendly: 'https://calendly.com/northwestdroneandmedia/30min',
+  calendly: settings.calendly,
   social: {
-    youtube: 'https://www.youtube.com/@NWDroneandmedia',
-    instagram: 'https://www.instagram.com/nwdroneandmedia',
+    youtube: settings.youtube,
+    instagram: settings.instagram,
   },
 };
 

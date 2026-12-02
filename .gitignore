@@ -22,3 +22,6 @@ Thumbs.db
 
 # local preview screenshots
 previews/
+
+# Netlify adapter build output (server function for the CMS editor)
+.netlify/

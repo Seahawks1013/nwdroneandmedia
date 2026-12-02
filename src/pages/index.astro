@@ -9,6 +9,7 @@ import YouTube from '../components/YouTube.astro';
 import { PHOTOS } from '../data/media';
 import { STATS, PILLARS, WHAT_WE_FILM, STEPS, REVIEWS, FAQ, HERO_COLUMNS } from '../data/home';
 import { VIDEOS } from '../data/videos';
+import settings from '../cms/settings.json';
 
 const featured = VIDEOS.filter((v) => v.featured);
 const { portrait, cameraShoulder, shooting } = PHOTOS;
@@ -65,8 +66,7 @@ const { portrait, cameraShoulder, shooting } = PHOTOS;
         <p class="mt-[clamp(1.4rem,4.6vw,3.8rem)] text-[clamp(.7rem,1.4vw,.95rem)] track text-brass">&amp; events · drone footage</p>
         <div class="mx-auto mt-12 h-px w-24 rule"></div>
         <p class="mx-auto mt-6 max-w-[52ch] text-[1rem] font-medium leading-[1.65] tracking-[-.005em] text-fog/85">
-          Wedding films, event videography and licensed drone footage by {SITE.owner}. Founded in {SITE.city}, {SITE.region} — serving
-          Portland, Vancouver and the surrounding areas.
+          {settings.homeIntro}
         </p>
       </div>
     </div>

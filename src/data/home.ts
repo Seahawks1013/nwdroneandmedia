@@ -2,6 +2,9 @@
 // "/images/..." path or URL) and `alt` to show a real still instead.
 type Slot = { seed: number; image?: string; alt?: string };
 
+import testimonials from '../cms/testimonials.json';
+import faq from '../cms/faq.json';
+
 const yt = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
 export const STATS = [
@@ -77,19 +80,15 @@ export const STEPS = [
 ];
 
 // Client testimonials, shown one at a time with arrows on the home page.
-// To add one, copy a line: q = the quote, n = who said it, l = optional detail
-// (e.g. 'Wedding · Woodland, WA'). The section hides itself if this list is empty.
-export const REVIEWS: { q: string; n: string; l?: string }[] = [
-  { q: 'Huge thank you to @nwdroneandmedia for this amazing video and capturing our day so beautifully.', n: 'Mr. & Mrs. DeVore-Wright', l: 'Wedding' },
-  { q: 'Extremely talented and was able to fit within our timeline. Highly recommend.', n: 'Caleb O.' },
-];
+// Edited in the CMS (/keystatic → Testimonials). The section hides itself if the list is empty.
+export const REVIEWS: { q: string; n: string; l?: string }[] = testimonials.testimonials.map((t) => ({
+  q: t.quote,
+  n: t.name,
+  l: t.detail || undefined,
+}));
 
-export const FAQ = [
-  ['Can you fly a drone at our venue?', "Usually. We're FAA Part 107 licensed and insured. Venues near PDX and other airports sit in controlled airspace, so we file for authorization ahead of the date. National parks and some state parks don't allow drones at all — we check your location before you book."],
-  ['What happens if it rains?', "We'll keep an eye on the forecast and assess the weather before and on the day. Depending on conditions, we may need to wait it out or reschedule — and drone flights only happen when it's dry and calm enough to fly safely."],
-  ['Do you film events and businesses too?', 'Yes. Beyond weddings we film community events, socials and local businesses, with horizontal edits from $100 and vertical social cuts at $50 each.'],
-  ['Where do you travel?', 'We\'re based in Woodland, WA and serve Portland, Vancouver WA and the surrounding areas. Farther than that? Ask — we\'re happy to travel.'],
-];
+// Edited in the CMS (/keystatic → FAQ).
+export const FAQ: [string, string][] = faq.questions.map((f) => [f.question, f.answer]);
 
 // Hero backdrop: 5 columns of tilted tiles. Only the middle three columns are
 // on screen (the grid is rotated and wider than the viewport), so photos go there;

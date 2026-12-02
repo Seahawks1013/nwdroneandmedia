@@ -1,0 +1,114 @@
+{
+  "weddingPlans": [
+    {
+      "name": "Ceremony",
+      "label": "Custom package",
+      "price": "$300",
+      "priceNote": "Ceremony coverage",
+      "includes": [
+        "One angle of the altar",
+        "Minimal editing included",
+        "Additional content priced accordingly"
+      ],
+      "addOns": [
+        "Drone +$50"
+      ],
+      "featured": false
+    },
+    {
+      "name": "Full wedding day",
+      "label": "Full day package",
+      "price": "$1,000",
+      "priceNote": "Field-work minimum · covers the entire day",
+      "includes": [
+        "Coverage of the entire day",
+        "Edited film: $150 per 10 minutes",
+        "Each additional minute: $10"
+      ],
+      "addOns": [
+        "Drone +$100",
+        "Rehearsal +$200",
+        "Interviews +$100"
+      ],
+      "featured": true
+    },
+    {
+      "name": "Reception",
+      "label": "Custom package",
+      "price": "$400",
+      "priceNote": "Reception coverage",
+      "includes": [
+        "Bride and groom as the priority, guests as secondary",
+        "Minimal editing included",
+        "Additional content priced accordingly"
+      ],
+      "addOns": [
+        "Drone +$50"
+      ],
+      "featured": false
+    }
+  ],
+  "eventPlans": [
+    {
+      "name": "Half day",
+      "label": "Special events",
+      "price": "$400",
+      "priceNote": "Field-work minimum · up to 5 hours",
+      "includes": [
+        "Up to 5 hours of field work",
+        "Horizontal video from $100 each, depending on style and length of edit",
+        "Vertical video $50 each"
+      ],
+      "addOns": [
+        "Drone +$50"
+      ],
+      "featured": false
+    },
+    {
+      "name": "Full day",
+      "label": "Special events",
+      "price": "$800",
+      "priceNote": "Field-work minimum · covers the entire event",
+      "includes": [
+        "Coverage of the entire event",
+        "Horizontal video from $100 each, depending on style and length of edit",
+        "Vertical video $50 each"
+      ],
+      "addOns": [
+        "Drone +$100"
+      ],
+      "featured": true
+    },
+    {
+      "name": "Drone shots",
+      "label": "Aerial",
+      "price": "$100",
+      "priceNote": "Minimum · price varies per hour",
+      "includes": [
+        "FAA Part 107 licensed and insured pilot",
+        "Venues, properties, local businesses and events",
+        "Airspace checked before every booking"
+      ],
+      "addOns": [],
+      "featured": false
+    }
+  ],
+  "eventsNote": "Please note: special event packages do not cover weddings.",
+  "goodToKnow": [
+    "Field-work minimums cover time on location; edited videos are priced separately as listed.",
+    "Drone flights depend on airspace, weather and venue rules. We check your location before you book.",
+    "Additional content beyond what a package lists is priced accordingly — just ask.",
+    "To hold your date, send a request with your date and location. We confirm availability, send a quote, and walk you through the agreement and payment schedule.",
+    "Based in Woodland, WA. Portland, Vancouver and the surrounding areas are our home turf."
+  ],
+  "bookingOptions": [
+    "Not sure yet",
+    "Wedding — full day (from $1,000)",
+    "Wedding — ceremony ($300)",
+    "Wedding — reception ($400)",
+    "Event — half day (from $400)",
+    "Event — full day (from $800)",
+    "Drone shots (from $100)",
+    "Something else"
+  ]
+}

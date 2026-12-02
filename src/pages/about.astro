@@ -6,6 +6,7 @@ import SectionTitle from '../components/SectionTitle.astro';
 import { SITE } from '../consts';
 import { PHOTOS } from '../data/media';
 import { PILLARS, TAGS } from '../data/home';
+import settings from '../cms/settings.json';
 
 const { portrait, viewfinder, shooting, packing, gear } = PHOTOS;
 
@@ -41,21 +42,12 @@ const kit = [
     <div class="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)] items-start gap-14 px-6 sm:px-9 md:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]">
       <div>
         <SectionTitle lead="DJ's" rest="story" />
-        <!-- Personalize: replace these paragraphs with DJ's story in his own words —
-             how he got started, his first wedding, why he picked up a drone. -->
-        <p class="mt-7 max-w-[38ch] text-[1.0625rem] font-medium leading-relaxed text-inkk/80">
-          {SITE.owner} founded {SITE.name} in Woodland, Washington, with a simple idea: the biggest days of people's lives
-          deserve to be filmed with care — on the ground and from the air.
-        </p>
-        <p class="mt-4 max-w-[38ch] text-[0.9375rem] font-medium leading-relaxed text-inkk/80">
-          Today DJ films weddings, community events and local businesses across Portland, Vancouver WA and the surrounding
-          areas. He's the person behind the camera, the licensed pilot flying the drone, and the editor cutting your film —
-          so the vision stays the same from the first call to the final export.
-        </p>
-        <p class="mt-4 max-w-[38ch] text-[0.9375rem] font-medium leading-relaxed text-inkk/80">
-          Whether it's Jake and Kenna's wedding day or the Port of Woodland's end-of-summer social, the goal is the same: a film
-          that feels like being there.
-        </p>
+        <!-- DJ's story: edited in the CMS (/keystatic → Contact & links → About page story). -->
+        {
+          settings.aboutStory.filter(Boolean).map((para, i) => (
+            <p class={`${i === 0 ? 'mt-7' : 'mt-4'} max-w-[38ch] ${i === 0 ? 'text-[1.0625rem]' : 'text-[0.9375rem]'} font-medium leading-relaxed text-inkk/80`}>{para}</p>
+          ))
+        }
         <ul class="mt-9 flex flex-wrap gap-2">
           {TAGS.map((t) => <li class="rounded-full px-4 py-2 text-[0.8125rem] text-inkk/70 ring-1 ring-inkk/15">{t}</li>)}
         </ul>
