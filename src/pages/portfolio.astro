@@ -188,11 +188,14 @@ const photos = [PHOTOS.portrait, PHOTOS.shooting, PHOTOS.packing, PHOTOS.smiling
     const show = (n: number) => {
       i = n;
       index.textContent = String(i + 1);
-      // Pause any video that's no longer on screen.
+      // Pause any video that's no longer on screen, and keep off-screen slides out of
+      // the keyboard Tab order and screen readers (inert).
       slides.forEach((slide, k) => {
+        slide.inert = k !== i;
         if (k !== i) slide.querySelector('iframe')?.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
       });
     };
+    show(0);
     slider.querySelectorAll<HTMLButtonElement>('[data-video-step]').forEach((btn) =>
       btn.addEventListener('click', () => {
         // Wraps around: next on the last video goes back to the first.

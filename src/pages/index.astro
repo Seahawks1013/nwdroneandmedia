@@ -337,8 +337,8 @@ const { portrait, cameraShoulder, shooting } = PHOTOS;
           Weddings, events or drone work — tell us when and where. You'll hear back with availability and a price, no call required first.
         </p>
         <p class="mt-6 text-[0.9375rem] font-medium text-inkk/65">
-          <a href={`mailto:${SITE.email}`} class="hover:text-inkk">{SITE.email}</a><br />
-          {SITE.phone && <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} class="hover:text-inkk">{SITE.phone}</a>}
+          <a href={`mailto:${SITE.email}`} class="underline decoration-inkk/40 underline-offset-4 hover:text-inkk hover:decoration-inkk">{SITE.email}</a><br />
+          {SITE.phone && <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} class="underline decoration-inkk/40 underline-offset-4 hover:text-inkk hover:decoration-inkk">{SITE.phone}</a>}
         </p>
       </div>
       <BookingForm />
