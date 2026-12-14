@@ -6,7 +6,7 @@ import SectionTitle from '../components/SectionTitle.astro';
 import BookingForm from '../components/BookingForm.astro';
 import { SITE } from '../consts';
 import YouTube from '../components/YouTube.astro';
-import { PHOTOS } from '../data/media';
+import { PHOTOS, HERO_ALT } from '../data/media';
 import { STATS, PILLARS, WHAT_WE_FILM, STEPS, REVIEWS, FAQ, HERO_COLUMNS } from '../data/home';
 import { VIDEOS } from '../data/videos';
 import settings from '../cms/settings.json';
@@ -39,7 +39,7 @@ const { portrait, cameraShoulder, shooting } = PHOTOS;
                         src={`/images/hero/${tile.photo}-1200.webp`}
                         srcset={`/images/hero/${tile.photo}-640.webp 640w, /images/hero/${tile.photo}-1200.webp 1200w`}
                         sizes="(min-width: 768px) 30vw, 40vw"
-                        alt=""
+                        alt={HERO_ALT[tile.photo] ?? ''}
                         decoding="async"
                         class="h-full w-full object-cover"
                         style={`object-position: ${tile.pos ?? '50% 50%'}`}
@@ -61,9 +61,10 @@ const { portrait, cameraShoulder, shooting } = PHOTOS;
         <p class="mb-3 text-[clamp(.72rem,1.5vw,1rem)] track text-fog/80">Where the whole day lives on in</p>
         <h1 class="font-display text-[clamp(3.4rem,12.5vw,10.5rem)] font-semibold italic leading-[.86] tracking-[-.035em] text-fog">
           Wedding Films
+          <!-- The gold line is part of the H1 (for search engines) but keeps its own small style.
+               Gap scales with the heading (~0.36em of it) so it always clears the "g" descender. -->
+          {" "}<span class="mt-[clamp(1.4rem,4.6vw,3.8rem)] block font-sans text-[clamp(.7rem,1.4vw,.95rem)] font-normal not-italic leading-[1.5] track text-brass">&amp; events · drone footage</span>
         </h1>
-        <!-- Gap scales with the heading (~0.36em of it) so the subtitle always clears the "g" descender. -->
-        <p class="mt-[clamp(1.4rem,4.6vw,3.8rem)] text-[clamp(.7rem,1.4vw,.95rem)] track text-brass">&amp; events · drone footage</p>
         <div class="mx-auto mt-12 h-px w-24 rule"></div>
         <p class="mx-auto mt-6 max-w-[52ch] text-[1rem] font-medium leading-[1.65] tracking-[-.005em] text-fog/85">
           {settings.homeIntro}

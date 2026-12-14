@@ -41,3 +41,27 @@ export const PHOTOS = {
   packing: photo('dj-riley-packing-gear.webp', 'DJ Riley packing his camera bag before a shoot, with a Sony camera and portable power station on the table', '40% 40%'),
   gear: photo('gear-sony-camera.webp', 'Sony mirrorless camera and portable power station ready for a full-day shoot', '50% 60%'),
 };
+
+// Alt text for the hero backdrop photos (public/images/hero/<name>-*.webp).
+// Kept short: these sit behind the headline, but they are real footage stills,
+// so a plain description helps screen reader users and Google Images.
+export const HERO_ALT: Record<string, string> = {
+  'aerial-car-show': 'Aerial drone view of a car and airplane show',
+  'aerial-ceremony-overhead': 'Overhead drone shot of an outdoor wedding ceremony',
+  'aerial-circle-ceremony': 'Drone view of guests seated in a circle around a wedding ceremony',
+  'aerial-ridge-road': 'Aerial view of a road along a forested ridge',
+  'band-on-stage': 'Band performing on an outdoor stage',
+  'beaver-stadium-night': 'Beaver Stadium sign lit up at night',
+  'ceremony-kiss-oak-tree': 'Couple kissing at their ceremony under an oak tree',
+  'concert-crowd-on-lawn': 'Audience in lawn chairs at an outdoor concert',
+  'dj-riley-camera-treeline': 'DJ Riley with his camera by a treeline',
+  'dj-riley-shooting': 'DJ Riley filming with his camera',
+  'dj-riley-sunset-silhouette': 'DJ Riley silhouetted against a sunset',
+  'drone-chase-forest-road': 'Drone shot following a car down a forest road',
+  'forest-ceremony-floral-arches': 'Forest wedding ceremony with floral arches',
+  'gear-sony-camera': 'Sony camera, bag and portable power station ready for a shoot',
+  'golden-hour-embrace': 'Couple embracing at golden hour',
+  'reception-family-string-lights': 'Family celebrating under string lights at a wedding reception',
+  'snowy-ridge-aerial': 'Aerial view of a snowy ridge',
+  'sunset-kiss-backlit': 'Couple kissing, backlit by the sunset',
+};

@@ -6,9 +6,9 @@ import settings from './cms/settings.json';
 export const SITE = {
   name: 'NW Drone & Media',
   owner: 'DJ Riley',
-  title: 'NW Drone & Media — Wedding films, events & drone footage | Woodland, WA',
+  title: 'Wedding Videographer, Woodland WA | NW Drone & Media',
   description:
-    'Wedding films, event videography and FAA Part 107 licensed drone footage by DJ Riley. Founded in Woodland, WA, serving Portland, Vancouver WA and the surrounding areas.',
+    'Wedding films, event videography and FAA-licensed drone footage by DJ Riley in Woodland, WA. Serving Portland, Vancouver and nearby areas.',
   email: settings.email,
   phone: settings.phone, // shown wherever a phone appears once filled in
   city: 'Woodland',
